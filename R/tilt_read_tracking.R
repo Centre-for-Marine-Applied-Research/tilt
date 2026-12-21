@@ -14,7 +14,7 @@
 #'
 #' @importFrom dplyr across any_of mutate
 #' @importFrom readxl read_excel
-#' @importFrom sensorstrings ss_coords_from_ddm_to_dd
+#' @importFrom sensorstrings ss_convert_coords_from_ddm_to_dd
 #' @importFrom stringr str_remove
 #' @importFrom tidyr separate
 #'
@@ -32,13 +32,14 @@ tilt_read_tracking <- function(path = NULL, file = NULL, sheet = NULL) {
 
   if(is.null(sheet)) { sheet <- "tracker" }
 
-  coords_ddm <- c("deployment_latitude_n_ddm", "deployment_longitude_w_ddm",
-                  "retrieval_latitude_n_ddm", "retrieval_longitude_w_ddm")
+  # coords_ddm <- c("deployment_latitude_n_ddm", "deployment_longitude_w_ddm",
+  #                 "retrieval_latitude_n_ddm", "retrieval_longitude_w_ddm")
 
   read_excel(
     path = paste0(path, "/", file),
     sheet = sheet
   )  %>%
+    ss_convert_coords_from_ddm_to_dd() |>
     # mutate(
     #   across(
     #     any_of(coords_ddm),
