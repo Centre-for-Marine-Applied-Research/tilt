@@ -88,9 +88,7 @@ tilt_plot_flags <- function(
 #'   Points are coloured by the flag value and panels are faceted by depth and
 #'   sensor.
 #'
-#' @importFrom ggplot2 aes element_rect element_text facet_wrap geom_point
-#'   ggplot ggtitle guides guide_legend  scale_colour_manual scale_x_datetime
-#'   scale_y_continuous theme_light theme
+#' @importFrom ggplot2 aes element_rect element_text facet_wrap geom_point ggplot ggtitle guides guide_legend  scale_colour_manual scale_x_datetime scale_y_continuous theme_light theme
 
 
 tilt_ggplot_flags <- function(

@@ -54,8 +54,7 @@ tilt_format_report_table <- function(report_table, transpose = TRUE) {
 #'
 #' @importFrom dplyr mutate select
 #' @importFrom officer fp_border
-#' @importFrom  flextable bg delete_part vline border_outer border_inner_h
-#'   border_inner_v bold font fontsize autofit fit_to_width
+#' @importFrom  flextable bg delete_part vline border_outer border_inner_h border_inner_v bold font fontsize autofit fit_to_width
 #'
 #' @export
 

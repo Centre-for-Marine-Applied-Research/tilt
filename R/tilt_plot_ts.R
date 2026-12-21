@@ -24,9 +24,7 @@
 #' @return Returns a ggplot object of the plotted variables.
 #'
 #' @importFrom dplyr %>% all_of case_when distinct mutate
-#' @importFrom ggplot2 aes element_blank element_text element_rect facet_wrap
-#'   geom_line geom_point ggplot guides guide_legend scale_colour_manual
-#'   scale_x_datetime scale_y_continuous theme theme_light waiver
+#' @importFrom ggplot2 aes element_blank element_text element_rect facet_wrap geom_line geom_point ggplot guides guide_legend scale_colour_manual scale_x_datetime scale_y_continuous theme theme_light waiver
 #' @importFrom grDevices colorRampPalette
 #' @importFrom viridis viridis
 #' @importFrom stringr str_detect
