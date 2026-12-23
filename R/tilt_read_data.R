@@ -30,42 +30,48 @@
 #'
 #' @export
 
-
 tilt_read_data <- function(
-    path, files, timestamp_to_utc = TRUE, cmar_header = TRUE
+  path,
+  files,
+  timestamp_to_utc = TRUE,
+  cmar_header = TRUE
 ) {
-
   curr <- tilt_read_current_data(
-    path = path, files = files, cmar_header = cmar_header
+    path = path,
+    files = files,
+    cmar_header = cmar_header
   )
 
   temp <- tilt_read_temperature_data(
-    path = path, files = files, cmar_header = cmar_header
+    path = path,
+    files = files,
+    cmar_header = cmar_header
   )
 
-  if(nrow(curr) != nrow(temp)) {
-    warning("number of rows in current data is not equal to number of rows in temperature data")
+  if (nrow(curr) != nrow(temp)) {
+    warning(
+      "number of rows in current data is not equal to number of rows in temperature data"
+    )
   }
 
-  if(isFALSE(cmar_header)) {
+  if (isFALSE(cmar_header)) {
     dat <- curr %>% full_join(temp, by = "ISO 8601 Time")
 
-    if(isTRUE(timestamp_to_utc)) {
+    if (isTRUE(timestamp_to_utc)) {
       warning("could not convert timestamp to UTC. cmar_header must be TRUE")
     }
   }
 
-  if(isTRUE(cmar_header)) {
+  if (isTRUE(cmar_header)) {
     dat <- curr %>% full_join(temp, by = "timestamp_ns")
 
-    if(isTRUE(timestamp_to_utc)) {
+    if (isTRUE(timestamp_to_utc)) {
       dat <- dat %>%
         adcp::adcp_correct_timestamp(rm = TRUE)
     }
   }
 
   dat
-
 }
 
 
@@ -81,14 +87,14 @@ tilt_read_data <- function(
 #' @export
 
 tilt_read_current_data <- function(path, files, cmar_header = TRUE) {
-
   curr_file <- files[grep("current", files, ignore.case = TRUE)]
 
   curr_data <- fread(
-    paste(path, curr_file, sep = "/"), data.table = FALSE
+    paste(path, curr_file, sep = "/"),
+    data.table = FALSE
   )
 
-  if(isTRUE(cmar_header)) {
+  if (isTRUE(cmar_header)) {
     curr_data <- curr_data %>%
       select(
         timestamp_ns = `ISO 8601 Time`,
@@ -103,7 +109,6 @@ tilt_read_current_data <- function(path, files, cmar_header = TRUE) {
 }
 
 
-
 #' Read csv file of tilt meter temperature data
 #'
 #' @inheritParams tilt_read_data
@@ -115,16 +120,15 @@ tilt_read_current_data <- function(path, files, cmar_header = TRUE) {
 #'
 #' @export
 
-
 tilt_read_temperature_data <- function(path, files, cmar_header = TRUE) {
-
   temp_file <- files[grep("temperature", files, ignore.case = TRUE)]
 
   temp_data <- fread(
-    paste(path, temp_file, sep = "/"), data.table = FALSE
+    paste(path, temp_file, sep = "/"),
+    data.table = FALSE
   )
 
-  if(isTRUE(cmar_header)) {
+  if (isTRUE(cmar_header)) {
     temp_data <- temp_data %>%
       select(
         timestamp_ns = `ISO 8601 Time`,
