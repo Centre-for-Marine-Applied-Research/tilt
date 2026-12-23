@@ -68,7 +68,7 @@ tilt_pivot_flags_longer <- function(dat, qc_tests = NULL) {
 #' @importFrom rlang sym
 #' @importFrom tidyr pivot_longer
 #'
-#' @export
+#' @noRd
 
 tilt_pivot_single_test_longer <- function(dat_wide, qc_test) {
   col_name <- paste0(qc_test, "_flag_variable")
