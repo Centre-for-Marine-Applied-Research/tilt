@@ -49,10 +49,10 @@ tilt_plot_flags <- function(
     dat <- tilt_pivot_flags_longer(dat, qc_tests = qc_tests)
   }
 
-  if (vars == "all") {
+  if ("all" %in% vars) {
     vars <- unique(dat$variable)
   } else {
-    if (any(vars %in% unique(dat$variable) == FALSE)) {
+    if (!all(vars %in% unique(dat$variable))) {
       stop(paste0(
         "The following variables are not in dat: ",
         paste(vars[vars %in% unique(dat$variable) == FALSE], collapse = ", ")
