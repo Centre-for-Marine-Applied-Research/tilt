@@ -33,16 +33,15 @@
 #'
 #' @export
 
-
 tilt_open_trimdates_app <- function(
-    dat,
-    vars = NULL,
-    filter_to = c("start", "end", "custom"),
-    period = "2 days",
-    custom_start = NULL,
-    custom_end = NULL,
-    point_size = 2) {
-
+  dat,
+  vars = NULL,
+  filter_to = c("start", "end", "custom"),
+  period = "2 days",
+  custom_start = NULL,
+  custom_end = NULL,
+  point_size = 2
+) {
   ui <- fluidPage(
     plotlyOutput("vars_plot", height = "600px"),
     tableOutput("info")
@@ -53,11 +52,12 @@ tilt_open_trimdates_app <- function(
   # Define server logic required to draw a histogram
   server <- function(input, output) {
     output$vars_plot <- renderPlotly({
-
-      if(is.null(vars)) {
-        vars <- c("sea_water_speed_cm_s",
-                  "sea_water_to_direction_degree",
-                  "temperature_degree_c")
+      if (is.null(vars)) {
+        vars <- c(
+          "sea_water_speed_cm_s",
+          "sea_water_to_direction_degree",
+          "temperature_degree_c"
+        )
       }
 
       dat <- dat %>%
@@ -69,9 +69,15 @@ tilt_open_trimdates_app <- function(
           custom_start = custom_start,
           custom_end = custom_end
         ) #%>%
-       # rename(timestamp_utc = timestamp_)
+      # rename(timestamp_utc = timestamp_)
 
-      p <- tilt_plot_ts(dat, geom = "point", scales = "free", n_col = 1)
+      p <- tilt_plot_ts(
+        dat,
+        geom = "point",
+        scales = "free",
+        n_col = 1,
+        size = point_size
+      )
 
       ggplotly(p, source = "plot1", tooltip = "text")
     })
