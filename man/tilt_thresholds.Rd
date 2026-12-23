@@ -5,10 +5,7 @@
 \alias{tilt_thresholds}
 \title{Threshold tables}
 \format{
-Default thresholds for adding flags to water quality data.
-}
-\source{
-Add references here
+Default thresholds for adding flags to tilt data.
 }
 \usage{
 tilt_thresholds

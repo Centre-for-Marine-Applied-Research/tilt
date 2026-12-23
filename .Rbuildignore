@@ -6,3 +6,4 @@
 ^data-raw/
 ^\.vscode$
 ^[.]?air[.]toml$
+^README\.Rmd$
