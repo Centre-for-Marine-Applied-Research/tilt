@@ -2,7 +2,7 @@
 % Please edit documentation in R/tilt_plot_flag_vars.R
 \name{tilt_ggplot_flags}
 \alias{tilt_ggplot_flags}
-\title{Create ggplot for one wave qc_test and variable}
+\title{Create ggplot for one tilt qc_test and variable}
 \usage{
 tilt_ggplot_flags(
   dat,
@@ -14,7 +14,7 @@ tilt_ggplot_flags(
 )
 }
 \arguments{
-\item{dat}{Data frame of flagged wave data in long format. Must
+\item{dat}{Data frame of flagged tilt data in long format. Must
 include a column named with the string "_flag_value".}
 
 \item{qc_test}{qc test to plot.}
@@ -37,5 +37,5 @@ Returns a ggplot object; a figure for \code{qc_test}.
   sensor.
 }
 \description{
-Create ggplot for one wave qc_test and variable
+Create ggplot for one tilt qc_test and variable
 }
