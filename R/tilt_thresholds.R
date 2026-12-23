@@ -1,7 +1,5 @@
 #' Threshold tables
 #'
-#' @format Default thresholds for adding flags to water quality data.
+#' @format Default thresholds for adding flags to tilt data.
 #'
-#' @source Add references here
 "tilt_thresholds"
-
