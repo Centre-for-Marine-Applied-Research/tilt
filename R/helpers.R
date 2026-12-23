@@ -182,7 +182,7 @@ tilt_export_path <- function(
 #'
 #' @export
 
-tilt_extract_deployment_info2 <- function(file_path) {
+tilt_extract_deployment_info <- function(file_path) {
   sub(".*/", "", file_path, perl = TRUE) %>%
     data.frame() %>%
     separate(
