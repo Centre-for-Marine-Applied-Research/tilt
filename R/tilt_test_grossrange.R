@@ -35,18 +35,15 @@
 #'
 #' @export
 
-
 tilt_test_grossrange <- function(
-    dat,
-    sensor_type,
-    tilt_grossrange_table = NULL
+  dat,
+  sensor_type,
+  tilt_grossrange_table = NULL
 ) {
-
   message("applying grossrange test")
 
   #import default thresholds from internal data file -----------------------
   if (is.null(tilt_grossrange_table)) {
-
     if (missing(sensor_type) || length(sensor_type) != 1) {
       stop(
         "sensor_type must be one of \"TCM-1\" or \"TCM-4\" ",
@@ -69,7 +66,7 @@ tilt_test_grossrange <- function(
         value > sensor_max | value < sensor_min ~ 4,
         (value <= sensor_max & value > user_max) |
           (value >= sensor_min & value < user_min) ~ 3,
-        value <= user_max | value >= user_min ~ 1,
+        value <= user_max & value >= user_min ~ 1,
         TRUE ~ 2
       ),
       grossrange_flag = ordered(grossrange_flag, levels = 1:4)
@@ -87,7 +84,6 @@ tilt_test_grossrange <- function(
   dir_flag_col <- "grossrange_flag_sea_water_to_direction_degree"
 
   if (dir_flag_col %in% colnames(dat)) {
-
     # speed column and matching threshold (5 cm/s = 0.05 m/s)
     if ("sea_water_speed_cm_s" %in% colnames(dat)) {
       speed <- dat$sea_water_speed_cm_s
@@ -121,4 +117,3 @@ tilt_test_grossrange <- function(
 
   dat
 }
-
