@@ -4,17 +4,15 @@
 \alias{tilt_test_grossrange}
 \title{Apply grossrange test to tilt meter variables}
 \usage{
-tilt_test_grossrange(
-  dat,
-  sensor_type = c("TCM-1", "TCM-4"),
-  tilt_grossrange_table = NULL
-)
+tilt_test_grossrange(dat, sensor_type, tilt_grossrange_table = NULL)
 }
 \arguments{
 \item{dat}{Data frame of tilt meter variables in wide format.}
 
 \item{sensor_type}{Character string indicating which sensor collected the
-data. Options are "TCM-1" or "TCM-4".}
+data. Options are "TCM-1" or "TCM-4". Required when
+\code{tilt_grossrange_table} is \code{NULL}; ignored when
+\code{tilt_grossrange_table} is supplied.}
 
 \item{tilt_grossrange_table}{Data frame with at least 5 columns:
 \code{variable}: entries must match the names of the variables being tested
@@ -28,4 +26,18 @@ Returns \code{dat} with an additional grossrange_flag column for each
 }
 \description{
 Apply grossrange test to tilt meter variables
+}
+\details{
+After the gross range flags are assigned, the direction flag
+  (\code{grossrange_flag_sea_water_to_direction_degree}) is raised from 1
+  (Pass) to 3 (Suspect/Of Interest) wherever current speed is at or below 5
+  cm/s (0.05 m/s), because the tilt meter cannot resolve direction reliably
+  at low speed. A direction that already failed (flag 4) keeps flag 4. Where
+  speed is \code{NA}, the direction flag is not changed.
+
+  Speed is read from \code{sea_water_speed_cm_s} or, if that column is not in
+  \code{dat}, from \code{sea_water_speed_m_s}. If both are present,
+  \code{sea_water_speed_cm_s} is used. If \code{dat} has a direction column
+  but no speed column, the function stops. If \code{dat} has no direction
+  column, this step is skipped.
 }
