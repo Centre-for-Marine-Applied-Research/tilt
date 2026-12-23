@@ -12,7 +12,7 @@ dat <- dat_raw |>
   filter(row_number() %% 300 == 0) |>
   mutate(bin_height_above_sea_floor_m = 0.5)
 
-tilt_plot_ts(dat, scales = "free")
+tilt_ggplot_ts(dat, scales = "free")
 
 # Export rds file
 path <- test_path("testdata")

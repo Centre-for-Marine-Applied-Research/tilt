@@ -4,17 +4,17 @@
 \alias{tilt_test_grossrange}
 \title{Apply grossrange test to tilt meter variables}
 \usage{
-tilt_test_grossrange(dat, sensor_type, tilt_grossrange_table = NULL)
+tilt_test_grossrange(dat, sensor_type, grossrange_table = NULL)
 }
 \arguments{
 \item{dat}{Data frame of tilt meter variables in wide format.}
 
 \item{sensor_type}{Character string indicating which sensor collected the
 data. Options are "TCM-1" or "TCM-4". Required when
-\code{tilt_grossrange_table} is \code{NULL}; ignored when
-\code{tilt_grossrange_table} is supplied.}
+\code{grossrange_table} is \code{NULL}; ignored when
+\code{grossrange_table} is supplied.}
 
-\item{tilt_grossrange_table}{Data frame with at least 5 columns:
+\item{grossrange_table}{Data frame with at least 5 columns:
 \code{variable}: entries must match the names of the variables being tested
 in \code{dat}; \code{sensor_min}: minimum acceptable value;
 \code{sensor_max}: maximum accepted value ; \code{user_min}: minimum
@@ -59,6 +59,6 @@ my_table <- data.frame(
   user_min = c(0, 0),
   user_max = c(30, 20)
 )
-dat_user <- tilt_test_grossrange(dat, tilt_grossrange_table = my_table)
+dat_user <- tilt_test_grossrange(dat, grossrange_table = my_table)
 
 }

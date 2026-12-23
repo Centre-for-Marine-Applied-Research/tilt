@@ -2,8 +2,7 @@
 #'
 #' @param dat Data frame with tilt meter data in wide or long format.
 #'
-#' @param pal Optional colour palette. Default is c("#104862", "#62AECA",
-#'   "#FFD118") (Indigo dye, Moonstone, Jonquil).
+#' @param pal Optional colour palette. Default is the viridis "Rocket" palette.
 #'
 #' @param show_legend Logical argument indicating whether to show figure legend.
 #'   Default is \code{FALSE}.
@@ -33,13 +32,13 @@
 #' files <- list.files(path, pattern = "csv")
 #' dat <- tilt_read_data(path, files)
 #'
-#' tilt_plot_ts(dat)
+#' tilt_ggplot_ts(dat)
 #'
 #' # points, free y-axis scales and a legend
-#' tilt_plot_ts(dat, geom = "point", size = 0.5, scales = "free_y",
+#' tilt_ggplot_ts(dat, geom = "point", size = 0.5, scales = "free_y",
 #'              show_legend = TRUE)
 
-tilt_plot_ts <- function(
+tilt_ggplot_ts <- function(
   dat,
   geom = "line",
   pal = NULL,

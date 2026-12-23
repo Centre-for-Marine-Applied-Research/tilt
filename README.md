@@ -46,7 +46,7 @@ See [NEWS.md](NEWS.md) for the changes in each version.
 | Read metadata | `tilt_read_tracking()` |
 | Quality control | `tilt_test_grossrange()`, `tilt_assign_max_flag()` |
 | Reshape | `tilt_pivot_longer()`, `tilt_pivot_flags_longer()` |
-| Plot | `tilt_plot_ts()`, `tilt_plot_flags()`, `tilt_open_trimdates_app()` |
+| Plot | `tilt_ggplot_ts()`, `tilt_plot_flags()`, `tilt_open_trimdates_app()` |
 | Report tables | `tilt_write_report_table()`, `tilt_format_report_table()` |
 | File paths | `tilt_import_path()`, `tilt_export_path()`, `tilt_extract_deployment_info()` |
 
@@ -87,7 +87,7 @@ head(dat)
 ```
 
 ``` r
-tilt_plot_ts(dat, scales = "free_y", size = 0.5)
+tilt_ggplot_ts(dat, scales = "free_y", size = 0.5)
 ```
 
 <img src="man/figures/README-fig1-1.png" alt="" width="100%" />

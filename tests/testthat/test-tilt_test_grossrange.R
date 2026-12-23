@@ -70,7 +70,7 @@ test_that("a custom table works without sensor_type", {
   )
   x <- make_tilt(direction = c(180, 180), speed_cm_s = c(20, 40))
   out <- suppressMessages(
-    tilt_test_grossrange(x, tilt_grossrange_table = custom)
+    tilt_test_grossrange(x, grossrange_table = custom)
   )
   expect_equal(
     as.integer(as.character(out$grossrange_flag_sea_water_speed_cm_s)),

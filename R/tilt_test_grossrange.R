@@ -15,7 +15,7 @@
 #'
 #' @param dat Data frame of tilt meter variables in wide format.
 #'
-#' @param tilt_grossrange_table Data frame with at least 5 columns:
+#' @param grossrange_table Data frame with at least 5 columns:
 #'   \code{variable}: entries must match the names of the variables being tested
 #'   in \code{dat}; \code{sensor_min}: minimum acceptable value;
 #'   \code{sensor_max}: maximum accepted value ; \code{user_min}: minimum
@@ -23,8 +23,8 @@
 #'
 #' @param sensor_type Character string indicating which sensor collected the
 #'   data. Options are "TCM-1" or "TCM-4". Required when
-#'   \code{tilt_grossrange_table} is \code{NULL}; ignored when
-#'   \code{tilt_grossrange_table} is supplied.
+#'   \code{grossrange_table} is \code{NULL}; ignored when
+#'   \code{grossrange_table} is supplied.
 #'
 #' @return Returns \code{dat} with an additional grossrange_flag column for each
 #'   tilt meter variable.
@@ -53,27 +53,27 @@
 #'   user_min = c(0, 0),
 #'   user_max = c(30, 20)
 #' )
-#' dat_user <- tilt_test_grossrange(dat, tilt_grossrange_table = my_table)
+#' dat_user <- tilt_test_grossrange(dat, grossrange_table = my_table)
 #'
 
 tilt_test_grossrange <- function(
   dat,
   sensor_type,
-  tilt_grossrange_table = NULL
+  grossrange_table = NULL
 ) {
   message("applying grossrange test")
 
   #import default thresholds from internal data file -----------------------
-  if (is.null(tilt_grossrange_table)) {
+  if (is.null(grossrange_table)) {
     if (missing(sensor_type) || length(sensor_type) != 1) {
       stop(
         "sensor_type must be one of \"TCM-1\" or \"TCM-4\" ",
-        "when tilt_grossrange_table is not supplied"
+        "when grossrange_table is not supplied"
       )
     }
     sensor_type <- match.arg(sensor_type, c("TCM-1", "TCM-4"))
 
-    tilt_grossrange_table <- tilt_thresholds |>
+    grossrange_table <- tilt_thresholds |>
       filter(qc_test == "grossrange", sensor_type == !!sensor_type) |>
       select(-c(qc_test, sensor_type, notes)) |>
       pivot_wider(values_from = "threshold_value", names_from = "threshold")
@@ -81,7 +81,7 @@ tilt_test_grossrange <- function(
 
   dat <- dat |>
     tilt_pivot_longer() |>
-    left_join(tilt_grossrange_table, by = join_by(variable)) |>
+    left_join(grossrange_table, by = join_by(variable)) |>
     mutate(
       grossrange_flag = case_when(
         value > sensor_max | value < sensor_min ~ 4,

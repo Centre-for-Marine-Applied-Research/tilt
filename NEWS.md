@@ -12,13 +12,13 @@ examples and tests for every exported function, and requires sensorstrings
 ## Breaking changes
 
 * `tilt_test_grossrange()`: `sensor_type` no longer has a default. It must be
-  `"TCM-1"` or `"TCM-4"` when `tilt_grossrange_table` is not supplied, and is
+  `"TCM-1"` or `"TCM-4"` when `grossrange_table` is not supplied, and is
   ignored when it is. Previously, leaving it out mixed the TCM-1 and TCM-4
   thresholds.
 * `tilt_extract_deployment_info2()` is now `tilt_extract_deployment_info()`.
 * `tilt_format_report_table_word()` has been removed. Use
   `tilt_format_report_table()`.
-* `tilt_plot_ts()`: `geom` must be `"line"` or `"point"`. Previously, any other
+* `tilt_ggplot_ts()`: `geom` must be `"line"` or `"point"`. Previously, any other
   value returned a plot with no data.
 * `tilt_plot_flags()`: `vars` now selects the variables to plot, and stops if a
   variable is not in `dat`. Previously, `vars` was ignored and every variable
@@ -27,6 +27,7 @@ examples and tests for every exported function, and requires sensorstrings
   degrees with `sensorstrings::ss_convert_coords_from_ddm_to_dd()` (e.g.,
   `deployment_latitude`, `deployment_longitude`), and stops if the sheet has no
   `*_ddm` columns.
+ * `tilt_pivot_single_test_longer()` is now internal. Use `tilt_pivot_flags_longer()`.
 
 ## Changes to flags
 
@@ -58,7 +59,7 @@ examples and tests for every exported function, and requires sensorstrings
 * Every exported function has examples. They use new example data in
   `inst/extdata`: 7 days of current and temperature data in the raw tilt meter
   format, and a one-row tracking sheet.
-* Every exported function is tested. Test coverage is now 94% (44% in 0.0.4).
+* Every exported function is tested. Test coverage is now 95% (44% in 0.0.4).
 * Help pages updated to match the code, e.g. `tilt_extract_sn()` stops when
   the files have different serial numbers.
 

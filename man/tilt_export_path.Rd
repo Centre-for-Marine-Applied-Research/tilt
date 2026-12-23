@@ -4,10 +4,10 @@
 \alias{tilt_export_path}
 \title{Generate file path and name to export tilt meter data}
 \usage{
-tilt_export_path(depl_info, path = NULL, sub_folder = NULL, ext = "rds")
+tilt_export_path(metadata, path = NULL, sub_folder = NULL, ext = "rds")
 }
 \arguments{
-\item{depl_info}{Row of the tilt meter metadata tracking sheet that
+\item{metadata}{Row of the tilt meter metadata tracking sheet that
 corresponds to the deployment of interest. Must include columns
 \code{county}, \code{station}, \code{deployment_date}, and
 \code{deployment_id}.}
@@ -29,15 +29,15 @@ Generate file path and name to export tilt meter data
 }
 \examples{
 path <- system.file("extdata", package = "tilt")
-depl_info <- tilt_read_tracking(path, file = "tilt_tracking_example.xlsx")
+metadata <- tilt_read_tracking(path, file = "tilt_tracking_example.xlsx")
 
 # make a folder with the expected structure in a temporary directory
 root <- file.path(tempdir(), "deployment_data")
 dir.create(file.path(root, "antigonish", "new"),
            recursive = TRUE, showWarnings = FALSE)
 
-tilt_export_path(depl_info, path = root)
+tilt_export_path(metadata, path = root)
 
 # export a csv file instead
-tilt_export_path(depl_info, path = root, ext = "csv")
+tilt_export_path(metadata, path = root, ext = "csv")
 }

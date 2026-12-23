@@ -96,7 +96,7 @@ test_that("tilt_import_path() stops if the folder does not exist", {
 
 # tilt_export_path --------------------------------------------------------
 
-depl_info <- data.frame(
+metadata <- data.frame(
   county = "Antigonish",
   station = "Careys Point",
   deployment_date = "2024-05-16",
@@ -108,7 +108,7 @@ test_that("tilt_export_path() builds the county/sub_folder/file path", {
   dir.create(file.path(root, "antigonish", "new"), recursive = TRUE)
 
   expect_equal(
-    tilt_export_path(depl_info, path = root),
+    tilt_export_path(metadata, path = root),
     file.path(root, "antigonish", "new",
               "2024-05-16_careys_point_AT006-TILT.rds")
   )
@@ -119,7 +119,7 @@ test_that("tilt_export_path() uses sub_folder and ext", {
   dir.create(file.path(root, "antigonish", "old"), recursive = TRUE)
 
   expect_equal(
-    tilt_export_path(depl_info, path = root, sub_folder = "old", ext = "csv"),
+    tilt_export_path(metadata, path = root, sub_folder = "old", ext = "csv"),
     file.path(root, "antigonish", "old",
               "2024-05-16_careys_point_AT006-TILT.csv")
   )
@@ -127,5 +127,5 @@ test_that("tilt_export_path() uses sub_folder and ext", {
 
 test_that("tilt_export_path() stops if the folder does not exist", {
   root <- local_test_dir()
-  expect_error(tilt_export_path(depl_info, path = root), "does not exist")
+  expect_error(tilt_export_path(metadata, path = root), "does not exist")
 })

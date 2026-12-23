@@ -11,19 +11,8 @@
 #'
 #' @importFrom dplyr case_when mutate
 #'
-#' @export
+#' @noRd
 #'
-#' @examples
-#' path <- system.file("extdata", package = "tilt")
-#' files <- list.files(path, pattern = "csv")
-#' dat <- tilt_read_data(path, files)
-#'
-#' dat_long <- tilt_create_variable_labels(dat)
-#' unique(dat_long[, c("variable", "variable_label")])
-#'
-#' # keep the labels as text instead of an ordered factor
-#' dat_long <- tilt_create_variable_labels(dat, convert_to_ordered_factor = FALSE)
-#' class(dat_long$variable_label)
 
 tilt_create_variable_labels <- function(dat, convert_to_ordered_factor = TRUE) {
   if (!("variable" %in% colnames(dat))) {
@@ -126,7 +115,7 @@ tilt_import_path <- function(station, depl_date, path = NULL) {
 
 #' Generate file path and name to export tilt meter data
 #'
-#' @param depl_info Row of the tilt meter metadata tracking sheet that
+#' @param metadata Row of the tilt meter metadata tracking sheet that
 #'   corresponds to the deployment of interest. Must include columns
 #'   \code{county}, \code{station}, \code{deployment_date}, and
 #'   \code{deployment_id}.
@@ -150,20 +139,20 @@ tilt_import_path <- function(station, depl_date, path = NULL) {
 #'
 #' @examples
 #' path <- system.file("extdata", package = "tilt")
-#' depl_info <- tilt_read_tracking(path, file = "tilt_tracking_example.xlsx")
+#' metadata <- tilt_read_tracking(path, file = "tilt_tracking_example.xlsx")
 #'
 #' # make a folder with the expected structure in a temporary directory
 #' root <- file.path(tempdir(), "deployment_data")
 #' dir.create(file.path(root, "antigonish", "new"),
 #'            recursive = TRUE, showWarnings = FALSE)
 #'
-#' tilt_export_path(depl_info, path = root)
+#' tilt_export_path(metadata, path = root)
 #'
 #' # export a csv file instead
-#' tilt_export_path(depl_info, path = root, ext = "csv")
+#' tilt_export_path(metadata, path = root, ext = "csv")
 
 tilt_export_path <- function(
-  depl_info,
+  metadata,
   path = NULL,
   sub_folder = NULL,
   ext = "rds"
@@ -176,10 +165,10 @@ tilt_export_path <- function(
     sub_folder <- "new"
   }
 
-  depl_id <- depl_info$deployment_id
-  county <- tolower(depl_info$county)
-  station <- tolower(gsub(" ", "_", depl_info$station))
-  depl_date <- depl_info$deployment_date
+  depl_id <- metadata$deployment_id
+  county <- tolower(metadata$county)
+  station <- tolower(gsub(" ", "_", metadata$station))
+  depl_date <- metadata$deployment_date
 
   file_name <- paste0(paste(depl_date, station, depl_id, sep = "_"), ".", ext)
 

@@ -89,7 +89,7 @@ tilt_open_trimdates_app <- function(
           custom_end = custom_end
         )
 
-      p <- tilt_plot_ts(
+      p <- tilt_ggplot_ts(
         dat,
         geom = "point",
         scales = "free",
