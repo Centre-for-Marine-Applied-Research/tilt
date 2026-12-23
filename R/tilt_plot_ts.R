@@ -33,17 +33,18 @@
 #' @export
 
 tilt_plot_ts <- function(
-    dat,
+  dat,
   #  vars = NULL,
-    geom = "line",
-    pal = NULL,
-    n_col = 1,
-    size = 1,
-    scales = "fixed",
-    show_legend = FALSE
+  geom = "line",
+  pal = NULL,
+  n_col = 1,
+  size = 1,
+  scales = "fixed",
+  show_legend = FALSE
 ) {
+  geom <- match.arg(geom, c("line", "point"))
 
-  if(!("variable" %in% colnames(dat))) {
+  if (!("variable" %in% colnames(dat))) {
     dat <- tilt_pivot_longer(dat)
   }
 
@@ -52,26 +53,33 @@ tilt_plot_ts <- function(
 
   vars <- distinct(dat, variable)$variable
 
-  if(is.null(pal)) {
+  if (is.null(pal)) {
     pal <- viridis(length(vars), option = "F", begin = 0.2, end = 0.8)
   }
 
   p <- ggplot(
     dat,
-    aes(timestamp_utc, value,
-        col = variable_label,
-        group = variable_label,
-        text = paste(
-          "timestamp: ", timestamp_utc, "\n",
-          "value: ", value, "\n"
-        ))
+    aes(
+      timestamp_utc,
+      value,
+      col = variable_label,
+      group = variable_label,
+      text = paste(
+        "timestamp: ",
+        timestamp_utc,
+        "\n",
+        "value: ",
+        value,
+        "\n"
+      )
+    )
   )
 
-  if(geom == "line") {
+  if (geom == "line") {
     p <- p + geom_line(linewidth = size)
   }
 
-  if(geom == "point") {
+  if (geom == "point") {
     p <- p + geom_point(size = size)
   }
 
@@ -92,11 +100,10 @@ tilt_plot_ts <- function(
       strip.position = "left"
     )
 
-  if(isFALSE(show_legend)) {
+  if (isFALSE(show_legend)) {
     p <- p +
       theme(legend.position = "none")
   }
 
   p
 }
-
