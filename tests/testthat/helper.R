@@ -44,7 +44,7 @@ dat2 <- dat_long %>%
 
 dat_qc <- dat %>%
   select(-contains("grossrange")) %>%
-  tilt_test_grossrange()
+  tilt_test_grossrange(sensor_type = "TCM-4")
 
 dat_qc_max <- dat_qc %>%
   tilt_assign_max_flag()

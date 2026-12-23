@@ -1,5 +1,18 @@
 #' Apply grossrange test to tilt meter variables
 #'
+#' @details After the gross range flags are assigned, the direction flag
+#'   (\code{grossrange_flag_sea_water_to_direction_degree}) is raised from 1
+#'   (Pass) to 3 (Suspect/Of Interest) wherever current speed is at or below 5
+#'   cm/s (0.05 m/s), because the tilt meter cannot resolve direction reliably
+#'   at low speed. A direction that already failed (flag 4) keeps flag 4. Where
+#'   speed is \code{NA}, the direction flag is not changed.
+#'
+#'   Speed is read from \code{sea_water_speed_cm_s} or, if that column is not in
+#'   \code{dat}, from \code{sea_water_speed_m_s}. If both are present,
+#'   \code{sea_water_speed_cm_s} is used. If \code{dat} has a direction column
+#'   but no speed column, the function stops. If \code{dat} has no direction
+#'   column, this step is skipped.
+#'
 #' @param dat Data frame of tilt meter variables in wide format.
 #'
 #' @param tilt_grossrange_table Data frame with at least 5 columns:
@@ -9,7 +22,9 @@
 #'   reasonable value; \code{user_max}: maximum reasonable value.
 #'
 #' @param sensor_type Character string indicating which sensor collected the
-#'   data. Options are "TCM-1" or "TCM-4".
+#'   data. Options are "TCM-1" or "TCM-4". Required when
+#'   \code{tilt_grossrange_table} is \code{NULL}; ignored when
+#'   \code{tilt_grossrange_table} is supplied.
 #'
 #' @return Returns \code{dat} with an additional grossrange_flag column for each
 #'   tilt meter variable.
@@ -23,7 +38,7 @@
 
 tilt_test_grossrange <- function(
     dat,
-    sensor_type = c("TCM-1", "TCM-4"),
+    sensor_type,
     tilt_grossrange_table = NULL
 ) {
 
@@ -31,6 +46,14 @@ tilt_test_grossrange <- function(
 
   #import default thresholds from internal data file -----------------------
   if (is.null(tilt_grossrange_table)) {
+
+    if (missing(sensor_type) || length(sensor_type) != 1) {
+      stop(
+        "sensor_type must be one of \"TCM-1\" or \"TCM-4\" ",
+        "when tilt_grossrange_table is not supplied"
+      )
+    }
+    sensor_type <- match.arg(sensor_type, c("TCM-1", "TCM-4"))
 
     tilt_grossrange_table <- tilt_thresholds %>%
       filter(qc_test == "grossrange", sensor_type == !!sensor_type) %>%
@@ -56,15 +79,45 @@ tilt_test_grossrange <- function(
       names_from = variable,
       values_from = c(value, grossrange_flag),
       names_sort = TRUE
-    ) %>%
-    mutate(
-      grossrange_flag_sea_water_to_direction_degree = if_else(
-        value_sea_water_speed_cm_s <= 5,
-        ordered(3, levels = 1:4),
-        grossrange_flag_sea_water_to_direction_degree
-      ))
+    )
 
   colnames(dat) <- str_remove_all(colnames(dat), "value_")
+
+  # low-speed direction rule ------------------------------------
+  dir_flag_col <- "grossrange_flag_sea_water_to_direction_degree"
+
+  if (dir_flag_col %in% colnames(dat)) {
+
+    # speed column and matching threshold (5 cm/s = 0.05 m/s)
+    if ("sea_water_speed_cm_s" %in% colnames(dat)) {
+      speed <- dat$sea_water_speed_cm_s
+      min_speed <- 5
+
+      if ("sea_water_speed_m_s" %in% colnames(dat)) {
+        message(
+          "dat has sea_water_speed_cm_s and sea_water_speed_m_s; ",
+          "using sea_water_speed_cm_s for the low-speed direction rule"
+        )
+      }
+    } else if ("sea_water_speed_m_s" %in% colnames(dat)) {
+      speed <- dat$sea_water_speed_m_s
+      min_speed <- 0.05
+    } else {
+      stop(
+        "dat has sea_water_to_direction_degree but no speed column. ",
+        "Add sea_water_speed_cm_s or sea_water_speed_m_s."
+      )
+    }
+
+    # raise to at least 3 at low speed; keep 4; leave NA speed alone
+    low_speed <- !is.na(speed) & speed <= min_speed
+    dir_flag <- as.integer(dat[[dir_flag_col]])
+
+    dat[[dir_flag_col]] <- ordered(
+      if_else(low_speed & dir_flag == 1L, 3L, dir_flag),
+      levels = 1:4
+    )
+  }
 
   dat
 }
