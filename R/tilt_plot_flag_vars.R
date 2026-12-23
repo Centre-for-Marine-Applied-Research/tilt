@@ -26,8 +26,7 @@
 #'
 #' @return Returns a list of ggplot objects; one figure for each test in
 #'   \code{qc_tests} and variable in \code{vars}. Points are coloured by the
-#'   flag value and panels are faceted by depth and sensor. faceted by depth and
-#'   sensor.
+#'   flag value and panels are faceted by variable.
 #'
 #' @importFrom lubridate as_datetime
 #'
@@ -35,27 +34,40 @@
 #'
 
 tilt_plot_flags <- function(
-    dat,
-    qc_tests = "grossrange",
-    vars = "all",
-    point_size = 0.25,
-    labels = TRUE,
-    n_col = NULL,
-    flag_title = TRUE,
-    plotly_friendly = FALSE
+  dat,
+  qc_tests = "grossrange",
+  vars = "all",
+  point_size = 0.25,
+  labels = TRUE,
+  n_col = NULL,
+  flag_title = TRUE,
+  plotly_friendly = FALSE
 ) {
-
   p_out <- list()
 
   if (!("variable" %in% colnames(dat))) {
     dat <- tilt_pivot_flags_longer(dat, qc_tests = qc_tests)
   }
 
-  if (vars == "all") vars <- unique(dat$variable)
+  if (vars == "all") {
+    vars <- unique(dat$variable)
+  } else {
+    if (any(vars %in% unique(dat$variable) == FALSE)) {
+      stop(paste0(
+        "The following variables are not in dat: ",
+        paste(vars[vars %in% unique(dat$variable) == FALSE], collapse = ", ")
+      ))
+    }
+    dat <- dat %>% filter(variable %in% vars)
+  }
 
-  if (isTRUE(labels)) dat <- dat %>% qaqcmar::qc_assign_flag_labels()
+  if (isTRUE(labels)) {
+    dat <- dat %>% qaqcmar::qc_assign_flag_labels()
+  }
 
-  if (is.null(n_col)) n_col <- 2
+  if (is.null(n_col)) {
+    n_col <- 2
+  }
 
   # plot for each test
   for (j in seq_along(qc_tests)) {
@@ -75,9 +87,9 @@ tilt_plot_flags <- function(
 }
 
 
-#' Create ggplot for one wave qc_test and variable
+#' Create ggplot for one tilt qc_test and variable
 #'
-#' @param dat Data frame of flagged wave data in long format. Must
+#' @param dat Data frame of flagged tilt data in long format. Must
 #'   include a column named with the string "_flag_value".
 #'
 #' @param qc_test qc test to plot.
@@ -90,14 +102,13 @@ tilt_plot_flags <- function(
 #'
 #' @importFrom ggplot2 aes element_rect element_text facet_wrap geom_point ggplot ggtitle guides guide_legend  scale_colour_manual scale_x_datetime scale_y_continuous theme_light theme
 
-
 tilt_ggplot_flags <- function(
-    dat,
-    qc_test,
-    point_size,
-    n_col = NULL,
-    flag_title = TRUE,
-    plotly_friendly = FALSE
+  dat,
+  qc_test,
+  point_size,
+  n_col = NULL,
+  flag_title = TRUE,
+  plotly_friendly = FALSE
 ) {
   # https://www.visualisingdata.com/2019/08/five-ways-to-design-for-red-green-colour-blindness/
   flag_colours <- c("chartreuse4", "grey24", "#EDA247", "#DB4325")
@@ -118,12 +129,13 @@ tilt_ggplot_flags <- function(
     ) +
     facet_wrap(~variable_label, ncol = n_col, scales = "free_y")
 
-  if(isFALSE(plotly_friendly)) {
+  if (isFALSE(plotly_friendly)) {
     p <- p + guides(color = guide_legend(override.aes = list(size = 4)))
   }
 
-  if(isTRUE(flag_title)) p <- p + ggtitle(paste0(qc_test, " test"))
+  if (isTRUE(flag_title)) {
+    p <- p + ggtitle(paste0(qc_test, " test"))
+  }
 
   p
 }
-
