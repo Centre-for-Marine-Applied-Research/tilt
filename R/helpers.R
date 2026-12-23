@@ -10,7 +10,6 @@
 #'   for use in faceted figures.
 #'
 #' @importFrom dplyr case_when mutate
-#' @importFrom stringr str_detect
 #'
 #' @export
 #'
@@ -31,7 +30,7 @@ tilt_create_variable_labels <- function(dat, convert_to_ordered_factor = TRUE) {
     dat <- tilt_pivot_longer(dat)
   }
 
-  dat <- dat %>%
+  dat <- dat |>
     mutate(
       variable_label = case_when(
         variable == "sea_water_speed_cm_s" ~ "Sea Water Speed (cm/s)",
@@ -49,7 +48,7 @@ tilt_create_variable_labels <- function(dat, convert_to_ordered_factor = TRUE) {
     )
 
   if (isTRUE(convert_to_ordered_factor)) {
-    dat <- dat %>%
+    dat <- dat |>
       mutate(
         variable_label = ordered(
           variable_label,
@@ -75,8 +74,7 @@ tilt_create_variable_labels <- function(dat, convert_to_ordered_factor = TRUE) {
 #'
 #' Raw data must be saved in a folder path/station/yyyy-mm-dd_station.
 #'
-#' @param path File path to the tilt_meter folder on the Coastal Monitoring
-#'   Program server.
+#' @param path File path to the tilt_meter folder on the CMAR R:drive.
 #'
 #' @param station Character string of the station name. Will be converted to
 #'   lower case, and all spaces will be replaced with an underscore.
@@ -136,10 +134,10 @@ tilt_import_path <- function(station, depl_date, path = NULL) {
 #' @param path File path to a folder named \code{county}.
 #'
 #' @param sub_folder Character string of the sub-folder name (inside county
-#'   folder) where \code{dat} should be exported. Default is \code{sub-folder =
+#'   folder) where \code{dat} should be exported. Default is \code{sub_folder =
 #'   "new"}.
 #'
-#' @param ext File extension. Default is \code{ext = "csv"}.
+#' @param ext File extension. Default is \code{ext = "rds"}.
 #'
 #' @return A file path for exporting deployment data, including file name and
 #'   extension.
@@ -210,8 +208,7 @@ tilt_export_path <- function(
 #' @return Returns a tibble with three columns: \code{depl_date},
 #'   \code{station}, and \code{deployment_id}.
 #'
-#' @importFrom dplyr %>%  mutate
-#' @importFrom lubridate as_date
+#' @importFrom dplyr mutate
 #' @importFrom stringr str_remove str_replace_all str_trim
 #' @importFrom tidyr separate
 #'
@@ -226,25 +223,25 @@ tilt_export_path <- function(
 #' )
 
 tilt_extract_deployment_info <- function(file_path) {
-  sub(".*/", "", file_path, perl = TRUE) %>%
-    data.frame() %>%
+  sub(".*/", "", file_path, perl = TRUE) |>
+    data.frame() |>
     separate(
-      col = ".",
+      col = 1,
       into = c("depl_date", "station_deployment_id"),
       sep = 11
-    ) %>%
+    ) |>
     mutate(
       depl_date = str_remove(depl_date, pattern = "_"),
       station_deployment_id = str_remove(
         station_deployment_id,
         pattern = ".rds"
       )
-    ) %>%
+    ) |>
     separate(
       col = "station_deployment_id",
       into = c("station", "deployment_id"),
       sep = -11
-    ) %>%
+    ) |>
     mutate(
       # replace first _ with space (for station names with 2 words)
       station = str_replace_all(station, pattern = "_", " "),

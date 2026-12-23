@@ -3,9 +3,7 @@
 #' @param dat Data frame with tilt meter data in wide or long format.
 #'
 #' @param pal Optional colour palette. Default is c("#104862", "#62AECA",
-#'   "#FFD118") (Indigo dye, Moonstone, Jonquil). For plots with more than 3
-#'   variables, these colours are interpolated using
-#'   \code{grDevices::colorRampPalette}.
+#'   "#FFD118") (Indigo dye, Moonstone, Jonquil).
 #'
 #' @param show_legend Logical argument indicating whether to show figure legend.
 #'   Default is \code{FALSE}.
@@ -23,11 +21,9 @@
 #'
 #' @return Returns a ggplot object of the plotted variables.
 #'
-#' @importFrom dplyr %>% all_of case_when distinct mutate
-#' @importFrom ggplot2 aes element_blank element_text element_rect facet_wrap geom_line geom_point ggplot guides guide_legend scale_colour_manual scale_x_datetime scale_y_continuous theme theme_light waiver
-#' @importFrom grDevices colorRampPalette
+#' @importFrom dplyr all_of case_when distinct mutate
+#' @importFrom ggplot2 aes element_blank element_text element_rect facet_wrap geom_line geom_point ggplot guides guide_legend scale_colour_manual scale_x_datetime theme theme_light
 #' @importFrom viridis viridis
-#' @importFrom stringr str_detect
 #' @importFrom tidyr pivot_longer
 #'
 #' @export
@@ -45,7 +41,6 @@
 
 tilt_plot_ts <- function(
   dat,
-  #  vars = NULL,
   geom = "line",
   pal = NULL,
   n_col = 1,
@@ -59,7 +54,7 @@ tilt_plot_ts <- function(
     dat <- tilt_pivot_longer(dat)
   }
 
-  dat <- dat %>%
+  dat <- dat |>
     tilt_create_variable_labels()
 
   vars <- distinct(dat, variable)$variable

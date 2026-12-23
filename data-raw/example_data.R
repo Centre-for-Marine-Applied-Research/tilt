@@ -9,18 +9,18 @@ dat_raw <- fread(
   here("data-raw/2024-05-16_1442_AT006-TILT_qc.csv"), data.table = FALSE
 )
 
-dat <- dat_raw %>%
-  mutate(timestamp_utc = as_datetime(timestamp_utc)) %>%
+dat <- dat_raw |>
+  mutate(timestamp_utc = as_datetime(timestamp_utc)) |>
   filter(
     timestamp_utc < min(timestamp_utc) + days(7),
     minute(timestamp_utc) %% 10 == 0
-  ) %>%
+  ) |>
   # deployed in May (daylight time), so the raw timestamp is UTC - 3 hours
   mutate(
     `ISO 8601 Time` = format(timestamp_utc - hours(3), "%Y-%m-%dT%H:%M:%OS3")
   )
 
-curr <- dat %>%
+curr <- dat |>
   select(
     `ISO 8601 Time`,
     `Speed (cm/s)` = sea_water_speed_cm_s,
@@ -29,7 +29,7 @@ curr <- dat %>%
     `Velocity-E (cm/s)` = velocity_e_cm_s
   )
 
-temp <- dat %>%
+temp <- dat |>
   select(`ISO 8601 Time`, `Temperature (C)` = temperature_degree_c)
 
 fwrite(curr, here("inst/extdata/2402067_1442_(0)_current.csv"))

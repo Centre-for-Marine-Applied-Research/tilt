@@ -2,7 +2,7 @@
 % Please edit documentation in R/tilt_pivot_longer.R
 \name{tilt_pivot_longer}
 \alias{tilt_pivot_longer}
-\title{Pivot title meter data variables longer}
+\title{Pivot tilt meter data variables longer}
 \usage{
 tilt_pivot_longer(dat)
 }
@@ -13,7 +13,7 @@ tilt_pivot_longer(dat)
 Returns dat in a long format, with variable as an ordered factor.
 }
 \description{
-Pivot title meter data variables longer
+Pivot tilt meter data variables longer
 }
 \examples{
 path <- system.file("extdata", package = "tilt")

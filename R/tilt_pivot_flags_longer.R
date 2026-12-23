@@ -1,14 +1,14 @@
-#' Pivot flagged wave data longer by variable
+#' Pivot flagged tilt meter data longer by variable
 #'
-#' @param dat Data frame of flagged wave data in wide format.
+#' @param dat Data frame of flagged tilt meter data in wide format.
 #'
-#' @param qc_tests Quality control tests included in \code{dat_wide}. If
-#'   \code{dat_wide} only includes the max flag, use \code{qc_tests = "qc"}.
+#' @param qc_tests Quality control tests included in \code{dat}. If
+#'   \code{dat} only includes the max flag, use \code{qc_tests = "qc"}.
 #'
-#' @return Returns \code{dat_wide}, with variables and flags pivoted to a long
+#' @return Returns \code{dat}, with variables and flags pivoted to a long
 #'   format.
 #'
-#' @importFrom dplyr %>% any_of arrange filter relocate select
+#' @importFrom dplyr any_of arrange filter select
 #' @importFrom tidyr pivot_longer
 #'
 #' @export
@@ -31,9 +31,6 @@ tilt_pivot_flags_longer <- function(dat, qc_tests = NULL) {
   if (is.null(qc_tests)) {
     qc_tests <- c(
       "grossrange",
-      # "crossref",
-      # "rolling_sd",
-      # "spike",
       "qc"
     )
   }
@@ -47,19 +44,6 @@ tilt_pivot_flags_longer <- function(dat, qc_tests = NULL) {
   # pivot the flags indicated
   if ("grossrange" %in% qc_tests) {
     dat <- tilt_pivot_single_test_longer(dat, qc_test = "grossrange")
-  }
-
-  # pivot the flags indicated
-  if ("crossref" %in% qc_tests) {
-    dat <- tilt_pivot_single_test_longer(dat, qc_test = "crossref")
-  }
-
-  if ("rolling_sd" %in% qc_tests) {
-    dat <- tilt_pivot_single_test_longer(dat, qc_test = "rolling_sd")
-  }
-
-  if ("spike" %in% qc_tests) {
-    dat <- tilt_pivot_single_test_longer(dat, qc_test = "spike")
   }
 
   if ("qc" %in% qc_tests) {
@@ -80,7 +64,7 @@ tilt_pivot_flags_longer <- function(dat, qc_tests = NULL) {
 #' @return Returns \code{dat_wide} with the qc_test flag columns pivoted to a
 #'   long format.
 #'
-#' @importFrom dplyr %>% contains filter select
+#' @importFrom dplyr contains filter select
 #' @importFrom rlang sym
 #' @importFrom tidyr pivot_longer
 #'
@@ -89,14 +73,14 @@ tilt_pivot_flags_longer <- function(dat, qc_tests = NULL) {
 tilt_pivot_single_test_longer <- function(dat_wide, qc_test) {
   col_name <- paste0(qc_test, "_flag_variable")
 
-  dat_wide %>%
+  dat_wide |>
     pivot_longer(
       cols = contains(qc_test),
       names_to = paste0(qc_test, "_flag_variable"),
       names_prefix = paste0(qc_test, "_flag_"),
       values_to = paste0(qc_test, "_flag_value"),
       values_drop_na = TRUE
-    ) %>%
-    filter(`variable` == !!sym(col_name)) %>%
+    ) |>
+    filter(`variable` == !!sym(col_name)) |>
     select(-!!sym(col_name))
 }

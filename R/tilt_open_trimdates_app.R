@@ -1,7 +1,7 @@
 #' Open interactive plot
 #'
 #' @param dat Data frame of tilt data in wide format. Must include columns
-#'   timestamp_, and the variables to plot (e.g., temperature_degree_c).
+#'   timestamp_utc, and the variables to plot (e.g., temperature_degree_c).
 #'
 #' @param vars Character vector of variables to plot. Default is
 #'   c("sea_water_speed_cm_s", "sea_water_to_direction_degree",
@@ -22,9 +22,9 @@
 #' @param point_size Size of points in the plot.
 #'
 #' @return Opens a shiny app displaying an interactive plot of variables in
-#'   \code{dat}, coloured by depth.
+#'   \code{dat}, coloured by variable.
 #'
-#' @importFrom dplyr %>% bind_rows filter rename
+#' @importFrom dplyr bind_rows filter rename
 #' @importFrom shiny fluidPage renderTable shinyApp tableOutput
 #' @importFrom plotly ggplotly event_data plotlyOutput renderPlotly
 #' @importFrom lubridate as_datetime
@@ -79,16 +79,15 @@ tilt_open_trimdates_app <- function(
         )
       }
 
-      dat <- dat %>%
-        tilt_pivot_longer() %>%
-        filter(variable %in% vars) %>%
+      dat <- dat |>
+        tilt_pivot_longer() |>
+        filter(variable %in% vars) |>
         sensorstrings::ss_filter_dat_to_plot(
           filter_to = filter_to,
           period = period,
           custom_start = custom_start,
           custom_end = custom_end
-        ) #%>%
-      # rename(timestamp_utc = timestamp_)
+        )
 
       p <- tilt_plot_ts(
         dat,

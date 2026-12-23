@@ -30,12 +30,12 @@ files_fail <- c(
 
 # pivot -------------------------------------------------------------------
 
-dat_long <- dat %>%
-  select(-contains("grossrange")) %>%
+dat_long <- dat |>
+  select(-contains("grossrange")) |>
   tilt_pivot_longer()
 
-dat2 <- dat_long %>%
-  pivot_wider(names_from = "variable", values_from = "value") %>%
+dat2 <- dat_long |>
+  pivot_wider(names_from = "variable", values_from = "value") |>
   select(
     deployment_id,
     county,
@@ -53,11 +53,11 @@ dat2 <- dat_long %>%
 
 # test --------------------------------------------------------------------
 
-dat_qc <- dat %>%
-  select(-contains("grossrange")) %>%
+dat_qc <- dat |>
+  select(-contains("grossrange")) |>
   tilt_test_grossrange(sensor_type = "TCM-4")
 
-dat_qc_max <- dat_qc %>%
+dat_qc_max <- dat_qc |>
   tilt_assign_max_flag()
 
 tilt_plot_flags(dat_qc_max, qc_tests = "qc")

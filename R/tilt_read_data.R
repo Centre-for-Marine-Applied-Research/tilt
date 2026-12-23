@@ -68,7 +68,7 @@ tilt_read_data <- function(
   }
 
   if (isFALSE(cmar_header)) {
-    dat <- curr %>% full_join(temp, by = "ISO 8601 Time")
+    dat <- curr |> full_join(temp, by = "ISO 8601 Time")
 
     if (isTRUE(timestamp_to_utc)) {
       warning("could not convert timestamp to UTC. cmar_header must be TRUE")
@@ -76,10 +76,10 @@ tilt_read_data <- function(
   }
 
   if (isTRUE(cmar_header)) {
-    dat <- curr %>% full_join(temp, by = "timestamp_ns")
+    dat <- curr |> full_join(temp, by = "timestamp_ns")
 
     if (isTRUE(timestamp_to_utc)) {
-      dat <- dat %>%
+      dat <- dat |>
         adcp::adcp_correct_timestamp(rm = TRUE)
     }
   }
@@ -95,7 +95,7 @@ tilt_read_data <- function(
 #' @return Returns data frame of tilt meter current data (speed and direction).
 #'
 #' @importFrom data.table fread
-#' @importFrom dplyr %>% select
+#' @importFrom dplyr select
 #'
 #' @export
 
@@ -108,7 +108,7 @@ tilt_read_current_data <- function(path, files, cmar_header = TRUE) {
   )
 
   if (isTRUE(cmar_header)) {
-    curr_data <- curr_data %>%
+    curr_data <- curr_data |>
       select(
         timestamp_ns = `ISO 8601 Time`,
         sea_water_speed_cm_s = `Speed (cm/s)`,
@@ -129,7 +129,7 @@ tilt_read_current_data <- function(path, files, cmar_header = TRUE) {
 #' @return Returns a data frame of tilt meter temperature data.
 #'
 #' @importFrom data.table fread
-#' @importFrom dplyr %>% select
+#' @importFrom dplyr select
 #'
 #' @export
 
@@ -142,7 +142,7 @@ tilt_read_temperature_data <- function(path, files, cmar_header = TRUE) {
   )
 
   if (isTRUE(cmar_header)) {
-    temp_data <- temp_data %>%
+    temp_data <- temp_data |>
       select(
         timestamp_ns = `ISO 8601 Time`,
         temperature_degree_c = `Temperature (C)`

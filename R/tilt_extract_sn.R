@@ -28,8 +28,9 @@ tilt_extract_sn <- function(files, return_numeric = TRUE) {
   if (length(files) > 1 & length(sn) > 1) {
     stop(
       paste0(
-        "current and temperature files have different serial numbers: ",
-        paste(sn, collapse = " ")
+        "current and temperature files have different serial numbers: << ",
+        paste(sn, collapse = " "),
+        ">>"
       )
     )
   }

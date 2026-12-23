@@ -71,15 +71,16 @@ tilt_plot_flags <- function(
   } else {
     if (!all(vars %in% unique(dat$variable))) {
       stop(paste0(
-        "The following variables are not in dat: ",
-        paste(vars[vars %in% unique(dat$variable) == FALSE], collapse = ", ")
+        "The following variables are not in dat: << ",
+        paste(vars[vars %in% unique(dat$variable) == FALSE], collapse = ", "),
+        " >>"
       ))
     }
-    dat <- dat %>% filter(variable %in% vars)
+    dat <- dat |> filter(variable %in% vars)
   }
 
   if (isTRUE(labels)) {
-    dat <- dat %>% qaqcmar::qc_assign_flag_labels()
+    dat <- dat |> qaqcmar::qc_assign_flag_labels()
   }
 
   if (is.null(n_col)) {
@@ -117,7 +118,9 @@ tilt_plot_flags <- function(
 #'   Points are coloured by the flag value and panels are faceted by depth and
 #'   sensor.
 #'
-#' @importFrom ggplot2 aes element_rect element_text facet_wrap geom_point ggplot ggtitle guides guide_legend  scale_colour_manual scale_x_datetime scale_y_continuous theme_light theme
+#' @importFrom ggplot2 aes element_rect element_text facet_wrap geom_point ggplot ggtitle guides guide_legend scale_colour_manual scale_x_datetime theme_light theme
+#'
+#' @noRd
 
 tilt_ggplot_flags <- function(
   dat,
@@ -132,8 +135,8 @@ tilt_ggplot_flags <- function(
 
   flag_column <- paste0(qc_test, "_flag_value")
 
-  p <- dat %>%
-    tilt_create_variable_labels() %>%
+  p <- dat |>
+    tilt_create_variable_labels() |>
     ggplot(aes(timestamp_utc, value, col = !!sym(flag_column))) +
     geom_point(show.legend = TRUE, size = point_size) +
     scale_x_datetime("Date", date_labels = "%Y-%m-%d") +

@@ -15,10 +15,10 @@ corresponds to the deployment of interest. Must include columns
 \item{path}{File path to a folder named \code{county}.}
 
 \item{sub_folder}{Character string of the sub-folder name (inside county
-folder) where \code{dat} should be exported. Default is \code{sub-folder =
+folder) where \code{dat} should be exported. Default is \code{sub_folder =
 "new"}.}
 
-\item{ext}{File extension. Default is \code{ext = "csv"}.}
+\item{ext}{File extension. Default is \code{ext = "rds"}.}
 }
 \value{
 A file path for exporting deployment data, including file name and

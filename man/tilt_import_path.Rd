@@ -13,8 +13,7 @@ lower case, and all spaces will be replaced with an underscore.}
 \item{depl_date}{Character string of the deployment date in the order
 yyyy-mm-dd.}
 
-\item{path}{File path to the tilt_meter folder on the Coastal Monitoring
-Program server.}
+\item{path}{File path to the tilt_meter folder on the CMAR R:drive.}
 }
 \value{
 The file path for importing raw deployment data.

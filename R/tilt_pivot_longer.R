@@ -1,4 +1,4 @@
-#' Pivot title meter data variables longer
+#' Pivot tilt meter data variables longer
 #'
 #' @param dat Data frame of tilt meter data.
 #'
@@ -27,12 +27,12 @@ tilt_pivot_longer <- function(dat) {
     "temperature_degree_c"
   )
 
-  dat %>%
+  dat |>
     pivot_longer(
       cols = any_of(vars),
       values_to = "value",
       names_to = "variable"
-    ) %>%
+    ) |>
     mutate(
       variable = ordered(
         variable,

@@ -2,22 +2,22 @@
 % Please edit documentation in R/tilt_pivot_flags_longer.R
 \name{tilt_pivot_flags_longer}
 \alias{tilt_pivot_flags_longer}
-\title{Pivot flagged wave data longer by variable}
+\title{Pivot flagged tilt meter data longer by variable}
 \usage{
 tilt_pivot_flags_longer(dat, qc_tests = NULL)
 }
 \arguments{
-\item{dat}{Data frame of flagged wave data in wide format.}
+\item{dat}{Data frame of flagged tilt meter data in wide format.}
 
-\item{qc_tests}{Quality control tests included in \code{dat_wide}. If
-\code{dat_wide} only includes the max flag, use \code{qc_tests = "qc"}.}
+\item{qc_tests}{Quality control tests included in \code{dat}. If
+\code{dat} only includes the max flag, use \code{qc_tests = "qc"}.}
 }
 \value{
-Returns \code{dat_wide}, with variables and flags pivoted to a long
+Returns \code{dat}, with variables and flags pivoted to a long
 format.
 }
 \description{
-Pivot flagged wave data longer by variable
+Pivot flagged tilt meter data longer by variable
 }
 \examples{
 path <- system.file("extdata", package = "tilt")

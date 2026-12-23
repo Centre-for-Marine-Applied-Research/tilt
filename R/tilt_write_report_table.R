@@ -16,12 +16,12 @@
 #' tilt_write_report_table(metadata)
 
 tilt_write_report_table <- function(metadata) {
-  metadata %>%
+  metadata |>
     mutate(
       depl_duration = as.numeric(
         difftime(retrieval_date, deployment_date, units = "days")
       )
-    ) %>%
+    ) |>
     select(
       Station = station,
       `Instrument Model` = sensor_type,
@@ -35,7 +35,7 @@ tilt_write_report_table <- function(metadata) {
       `Ensemble Interval (s)` = ensemble_interval_s,
       `Averaging Interval (s)` = averaging_interval_s,
       `Observations per Interval` = pings_per_ensemble
-    ) %>%
+    ) |>
     mutate(
       `Depth Sounding (m)` = as.character(`Depth Sounding (m)`),
       `Depth Sounding (m)` = if_else(

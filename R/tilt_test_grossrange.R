@@ -73,15 +73,15 @@ tilt_test_grossrange <- function(
     }
     sensor_type <- match.arg(sensor_type, c("TCM-1", "TCM-4"))
 
-    tilt_grossrange_table <- tilt_thresholds %>%
-      filter(qc_test == "grossrange", sensor_type == !!sensor_type) %>%
-      select(-c(qc_test, sensor_type, notes)) %>%
+    tilt_grossrange_table <- tilt_thresholds |>
+      filter(qc_test == "grossrange", sensor_type == !!sensor_type) |>
+      select(-c(qc_test, sensor_type, notes)) |>
       pivot_wider(values_from = "threshold_value", names_from = "threshold")
   }
 
-  dat <- dat %>%
-    tilt_pivot_longer() %>%
-    left_join(tilt_grossrange_table, by = join_by(variable)) %>%
+  dat <- dat |>
+    tilt_pivot_longer() |>
+    left_join(tilt_grossrange_table, by = join_by(variable)) |>
     mutate(
       grossrange_flag = case_when(
         value > sensor_max | value < sensor_min ~ 4,
@@ -91,8 +91,8 @@ tilt_test_grossrange <- function(
         TRUE ~ 2
       ),
       grossrange_flag = ordered(grossrange_flag, levels = 1:4)
-    ) %>%
-    select(-c(sensor_max, sensor_min, user_max, user_min)) %>%
+    ) |>
+    select(-c(sensor_max, sensor_min, user_max, user_min)) |>
     pivot_wider(
       names_from = variable,
       values_from = c(value, grossrange_flag),

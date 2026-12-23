@@ -21,9 +21,7 @@ tilt_plot_ts(
 Options are "point" or "line". Default is "line".}
 
 \item{pal}{Optional colour palette. Default is c("#104862", "#62AECA",
-"#FFD118") (Indigo dye, Moonstone, Jonquil). For plots with more than 3
-variables, these colours are interpolated using
-\code{grDevices::colorRampPalette}.}
+"#FFD118") (Indigo dye, Moonstone, Jonquil).}
 
 \item{n_col}{Number of columns for faceted figure. Default is 1.}
 

@@ -17,7 +17,7 @@ test_that("tilt_extract_deployment_info() extracts deployment date, station, and
 
 test_that("tilt_create_variable_labels() assigns correct labels()", {
   expect_equal(
-    (vars %>%
+    (vars |>
        tilt_create_variable_labels(
          convert_to_ordered_factor = FALSE))$variable_label,
     c("Sea Water Direction (degree)",
@@ -49,8 +49,8 @@ test_that("tilt_create_variable_labels() labels m/s variables", {
 })
 
 test_that("tilt_create_variable_labels() pivots wide data first", {
-  out <- dat %>%
-    select(-contains("grossrange")) %>%
+  out <- dat |>
+    select(-contains("grossrange")) |>
     tilt_create_variable_labels()
 
   expect_contains(colnames(out), c("variable", "value", "variable_label"))

@@ -16,7 +16,7 @@ tilt_open_trimdates_app(
 }
 \arguments{
 \item{dat}{Data frame of tilt data in wide format. Must include columns
-timestamp_, and the variables to plot (e.g., temperature_degree_c).}
+timestamp_utc, and the variables to plot (e.g., temperature_degree_c).}
 
 \item{vars}{Character vector of variables to plot. Default is
 c("sea_water_speed_cm_s", "sea_water_to_direction_degree",
@@ -38,7 +38,7 @@ object indicating where the filtered data will end.}
 }
 \value{
 Opens a shiny app displaying an interactive plot of variables in
-\code{dat}, coloured by depth.
+\code{dat}, coloured by variable.
 }
 \description{
 Open interactive plot

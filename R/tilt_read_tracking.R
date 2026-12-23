@@ -45,14 +45,4 @@ tilt_read_tracking <- function(path = NULL, file = NULL, sheet = NULL) {
       deployment_time_utc = format(deployment_time_utc, "%H:%M:%S"),
       retrieval_time_utc = format(retrieval_time_utc, "%H:%M:%S")
     )
-  # separate(
-  #   deployment_time_utc,
-  #   into = c(NA, "deployment_time_utc"),
-  #   sep = " "
-  # ) |>
-  # separate(
-  #   retrieval_time_utc,
-  #   into = c(NA, "retrieval_time_utc"),
-  #   sep = " "
-  # )
 }

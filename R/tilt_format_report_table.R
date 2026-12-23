@@ -33,19 +33,19 @@
 tilt_format_report_table <- function(report_table, transpose = TRUE) {
   if (isTRUE(transpose)) {
     # transpose table and make the column names the first column
-    report_table <- report_table %>%
-      t() %>%
+    report_table <- report_table |>
+      t() |>
       data.frame()
 
     report_table$col1 <- rownames(report_table)
-    report_table <- report_table %>%
+    report_table <- report_table |>
       dplyr::select(col1, col2 = 1)
   }
 
-  report_table %>%
+  report_table |>
     mutate(
       across(.cols = everything(), .fns = ~ as.character(.x)),
       across(.cols = everything(), .fns = ~ paste0("[", .x, "],"))
-    ) %>%
+    ) |>
     t()
 }
