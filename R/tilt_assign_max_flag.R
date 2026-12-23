@@ -22,9 +22,8 @@
 #' @export
 
 tilt_assign_max_flag <- function(dat, qc_tests = NULL, return_all = TRUE) {
-
-  if(is.null(qc_tests)) {
-    qc_tests = "grossrange"
+  if (is.null(qc_tests)) {
+    qc_tests <- "grossrange"
   }
 
   # use for the join and to order columns in output
@@ -33,8 +32,7 @@ tilt_assign_max_flag <- function(dat, qc_tests = NULL, return_all = TRUE) {
     "waterbody",
     "station",
     "deployment_id",
-    "timestamp_utc",
-    "bin_height_above_sea_floor_m"
+    "timestamp_utc"
   )
 
   qc_test_cols <- tilt_thresholds %>%
@@ -48,7 +46,9 @@ tilt_assign_max_flag <- function(dat, qc_tests = NULL, return_all = TRUE) {
   if ("variable" %in% colnames(dat)) {
     dat_og <- dat %>%
       pivot_wider(values_from = "value", names_from = "variable")
-  } else  dat_og <- dat
+  } else {
+    dat_og <- dat
+  }
 
   # pivot dat
   if (!("variable" %in% colnames(dat))) {
@@ -77,28 +77,28 @@ tilt_assign_max_flag <- function(dat, qc_tests = NULL, return_all = TRUE) {
 
   colnames(dat) <- str_remove_all(colnames(dat), pattern = "value_")
 
-  if(isTRUE(return_all)) {
-
+  if (isTRUE(return_all)) {
     join_cols <- c(
-      depl_cols[which(depl_cols %in% colnames(dat_og))], var_cols)
+      depl_cols[which(depl_cols %in% colnames(dat_og))],
+      var_cols
+    )
 
     dat <- dat_og %>%
       left_join(dat, by = join_cols) %>%
       select(
-        any_of(depl_cols),    # deployment columns
-        all_of(var_cols),     # variable values
+        any_of(depl_cols), # deployment columns
+        all_of(var_cols), # variable values
         any_of(qc_test_cols), # qc flags
-        any_of(qc_max_cols),  # max qc flags
-        everything()          # anything left
+        any_of(qc_max_cols), # max qc flags
+        everything() # anything left
       )
   } else {
-
     dat <- dat %>%
       select(
-        any_of(depl_cols),    # deployment columns
-        all_of(var_cols),     # variable values
-        any_of(qc_max_cols),  # max qc flags
-        everything()          # anything left
+        any_of(depl_cols), # deployment columns
+        all_of(var_cols), # variable values
+        any_of(qc_max_cols), # max qc flags
+        everything() # anything left
       )
   }
 
