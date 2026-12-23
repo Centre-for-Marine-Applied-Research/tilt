@@ -8,8 +8,8 @@ tilt_extract_sn(files, return_numeric = TRUE)
 }
 \arguments{
 \item{files}{Vector of the tilt meter current and/or temperature file names.
-Files must start with the 7-digit sensor serial number. Function will give
-a warning if the files have different serial numbers.}
+Files must start with the 7-digit sensor serial number. Function stops with an error
+if the files have different serial numbers.}
 
 \item{return_numeric}{Logical argument indicating whether to convert the
 serial number from a character to numeric.}
