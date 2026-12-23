@@ -19,5 +19,5 @@ metadata_tracking folder on the CMAR R drive.}
 Returns a data frame of the metadata tracking sheet.
 }
 \description{
-Could change this to read in the google sheet
+Read tilt meter deployment metadata
 }
