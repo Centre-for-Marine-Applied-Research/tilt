@@ -27,7 +27,7 @@ Imports:
     qaqcmar (>= 1.0.8),
     readxl,
     rlang,
-    sensorstrings (>= 1.0.4),
+    sensorstrings (>= 2.0.0),
     shiny,
     stats,
     stringr,
