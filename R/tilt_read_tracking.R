@@ -17,6 +17,11 @@
 #' @importFrom tidyr separate
 #'
 #' @export
+#'
+#' @examples
+#' path <- system.file("extdata", package = "tilt")
+#'
+#' tracking <- tilt_read_tracking(path, file = "tilt_tracking_example.xlsx")
 
 tilt_read_tracking <- function(path = NULL, file = NULL, sheet = NULL) {
   if (is.null(path)) {

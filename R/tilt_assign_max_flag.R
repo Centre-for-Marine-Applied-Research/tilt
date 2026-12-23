@@ -20,6 +20,19 @@
 #' @importFrom tidyr pivot_wider
 #'
 #' @export
+#'
+#' @examples
+#' path <- system.file("extdata", package = "tilt")
+#' files <- list.files(path, pattern = "csv")
+#' dat <- tilt_read_data(path, files)
+#' dat_qc <- tilt_test_grossrange(dat, sensor_type = "TCM-4")
+#'
+#' dat_max <- tilt_assign_max_flag(dat_qc)
+#' colnames(dat_max)
+#'
+#' # return only the qc_flag columns
+#' dat_max <- tilt_assign_max_flag(dat_qc, return_all = FALSE)
+#' colnames(dat_max)
 
 tilt_assign_max_flag <- function(dat, qc_tests = NULL, return_all = TRUE) {
   if (is.null(qc_tests)) {

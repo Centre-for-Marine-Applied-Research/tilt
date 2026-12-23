@@ -27,3 +27,17 @@ A file path for exporting deployment data, including file name and
 \description{
 Generate file path and name to export tilt meter data
 }
+\examples{
+path <- system.file("extdata", package = "tilt")
+depl_info <- tilt_read_tracking(path, file = "tilt_tracking_example.xlsx")
+
+# make a folder with the expected structure in a temporary directory
+root <- file.path(tempdir(), "deployment_data")
+dir.create(file.path(root, "antigonish", "new"),
+           recursive = TRUE, showWarnings = FALSE)
+
+tilt_export_path(depl_info, path = root)
+
+# export a csv file instead
+tilt_export_path(depl_info, path = root, ext = "csv")
+}

@@ -21,3 +21,12 @@ Returns the first 7 characters of the file name, which should be the
 \description{
 Extract sensor serial number from the file name(s)
 }
+\examples{
+files <- c(
+  "2402067_1442_(0)_current.csv",
+  "2402067_1442_(0)_temperature.csv"
+)
+
+tilt_extract_sn(files)
+tilt_extract_sn(files, return_numeric = FALSE)
+}

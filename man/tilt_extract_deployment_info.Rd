@@ -18,3 +18,11 @@ Returns a tibble with three columns: \code{depl_date},
 \description{
 Extract deployment date and station name from compiled rds file
 }
+\examples{
+tilt_extract_deployment_info("2024-05-16_1442_AT006-TILT.rds")
+
+# file names with a path and a station name with two words
+tilt_extract_deployment_info(
+  "deployment_data/antigonish/new/2025-02-24_halifax_harbour_HL100-TILT.rds"
+)
+}

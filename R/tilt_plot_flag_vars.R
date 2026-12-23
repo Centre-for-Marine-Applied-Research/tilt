@@ -32,6 +32,23 @@
 #'
 #' @export
 #'
+#' @examples
+#' path <- system.file("extdata", package = "tilt")
+#' files <- list.files(path, pattern = "csv")
+#' dat <- tilt_read_data(path, files)
+#' dat_qc <- tilt_test_grossrange(dat, sensor_type = "TCM-4")
+#'
+#' p <- tilt_plot_flags(dat_qc)
+#' p$grossrange
+#'
+#' # plot two variables, with numeric flag values in the legend
+#' p <- tilt_plot_flags(
+#'   dat_qc,
+#'   vars = c("sea_water_speed_cm_s", "sea_water_to_direction_degree"),
+#'   labels = FALSE
+#' )
+#' p$grossrange
+#'
 
 tilt_plot_flags <- function(
   dat,

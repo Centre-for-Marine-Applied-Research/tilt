@@ -15,3 +15,12 @@ Returns dat in a long format, with variable as an ordered factor.
 \description{
 Pivot title meter data variables longer
 }
+\examples{
+path <- system.file("extdata", package = "tilt")
+files <- list.files(path, pattern = "csv")
+dat <- tilt_read_data(path, files)
+
+dat_long <- tilt_pivot_longer(dat)
+head(dat_long)
+levels(dat_long$variable)
+}

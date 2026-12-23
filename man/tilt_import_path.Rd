@@ -22,3 +22,13 @@ The file path for importing raw deployment data.
 \description{
 Raw data must be saved in a folder path/station/yyyy-mm-dd_station.
 }
+\examples{
+# make a folder with the expected structure in a temporary directory
+root <- file.path(tempdir(), "station_folders")
+dir.create(
+  file.path(root, "careys_point", "2024-05-16_careys_point"),
+  recursive = TRUE, showWarnings = FALSE
+)
+
+tilt_import_path("Careys Point", "2024-05-16", path = root)
+}

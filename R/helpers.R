@@ -14,6 +14,17 @@
 #'
 #' @export
 #'
+#' @examples
+#' path <- system.file("extdata", package = "tilt")
+#' files <- list.files(path, pattern = "csv")
+#' dat <- tilt_read_data(path, files)
+#'
+#' dat_long <- tilt_create_variable_labels(dat)
+#' unique(dat_long[, c("variable", "variable_label")])
+#'
+#' # keep the labels as text instead of an ordered factor
+#' dat_long <- tilt_create_variable_labels(dat, convert_to_ordered_factor = FALSE)
+#' class(dat_long$variable_label)
 
 tilt_create_variable_labels <- function(dat, convert_to_ordered_factor = TRUE) {
   if (!("variable" %in% colnames(dat))) {
@@ -78,6 +89,16 @@ tilt_create_variable_labels <- function(dat, convert_to_ordered_factor = TRUE) {
 #' @importFrom stringr str_replace_all
 #'
 #' @export
+#'
+#' @examples
+#' # make a folder with the expected structure in a temporary directory
+#' root <- file.path(tempdir(), "station_folders")
+#' dir.create(
+#'   file.path(root, "careys_point", "2024-05-16_careys_point"),
+#'   recursive = TRUE, showWarnings = FALSE
+#' )
+#'
+#' tilt_import_path("Careys Point", "2024-05-16", path = root)
 
 tilt_import_path <- function(station, depl_date, path = NULL) {
   if (is.null(path)) {
@@ -128,6 +149,20 @@ tilt_import_path <- function(station, depl_date, path = NULL) {
 #' @importFrom tidyr separate
 #'
 #' @export
+#'
+#' @examples
+#' path <- system.file("extdata", package = "tilt")
+#' depl_info <- tilt_read_tracking(path, file = "tilt_tracking_example.xlsx")
+#'
+#' # make a folder with the expected structure in a temporary directory
+#' root <- file.path(tempdir(), "deployment_data")
+#' dir.create(file.path(root, "antigonish", "new"),
+#'            recursive = TRUE, showWarnings = FALSE)
+#'
+#' tilt_export_path(depl_info, path = root)
+#'
+#' # export a csv file instead
+#' tilt_export_path(depl_info, path = root, ext = "csv")
 
 tilt_export_path <- function(
   depl_info,
@@ -181,6 +216,14 @@ tilt_export_path <- function(
 #' @importFrom tidyr separate
 #'
 #' @export
+#'
+#' @examples
+#' tilt_extract_deployment_info("2024-05-16_1442_AT006-TILT.rds")
+#'
+#' # file names with a path and a station name with two words
+#' tilt_extract_deployment_info(
+#'   "deployment_data/antigonish/new/2025-02-24_halifax_harbour_HL100-TILT.rds"
+#' )
 
 tilt_extract_deployment_info <- function(file_path) {
   sub(".*/", "", file_path, perl = TRUE) %>%

@@ -42,3 +42,14 @@ Returns a ggplot object of the plotted variables.
 \description{
 Plot tilt meter parameters over time
 }
+\examples{
+path <- system.file("extdata", package = "tilt")
+files <- list.files(path, pattern = "csv")
+dat <- tilt_read_data(path, files)
+
+tilt_plot_ts(dat)
+
+# points, free y-axis scales and a legend
+tilt_plot_ts(dat, geom = "point", size = 0.5, scales = "free_y",
+             show_legend = TRUE)
+}

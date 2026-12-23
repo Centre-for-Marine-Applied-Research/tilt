@@ -8,6 +8,12 @@
 #' @importFrom dplyr if_else mutate select
 #'
 #' @export
+#'
+#' @examples
+#' path <- system.file("extdata", package = "tilt")
+#' metadata <- tilt_read_tracking(path, file = "tilt_tracking_example.xlsx")
+#'
+#' tilt_write_report_table(metadata)
 
 tilt_write_report_table <- function(metadata) {
   metadata %>%
@@ -19,8 +25,10 @@ tilt_write_report_table <- function(metadata) {
     select(
       Station = station,
       `Instrument Model` = sensor_type,
-      Latitude = deployment_latitude, Longitude = deployment_longitude,
-      `Deployment Date` = deployment_date, `Retrieval Date` = retrieval_date,
+      Latitude = deployment_latitude,
+      Longitude = deployment_longitude,
+      `Deployment Date` = deployment_date,
+      `Retrieval Date` = retrieval_date,
       `Duration (d)` = depl_duration,
       `Depth Sounding (m)` = sounding_m,
       `Sensor Height Above Sea Floor (m)` = sensor_height_above_sea_floor_m,
@@ -31,7 +39,9 @@ tilt_write_report_table <- function(metadata) {
     mutate(
       `Depth Sounding (m)` = as.character(`Depth Sounding (m)`),
       `Depth Sounding (m)` = if_else(
-        is.na(`Depth Sounding (m)`), "Not recorded", `Depth Sounding (m)`
+        is.na(`Depth Sounding (m)`),
+        "Not recorded",
+        `Depth Sounding (m)`
       )
     )
 }

@@ -16,3 +16,9 @@ Returns a data frame with columns for the report table.
 \description{
 Writes deployment table for summary report
 }
+\examples{
+path <- system.file("extdata", package = "tilt")
+metadata <- tilt_read_tracking(path, file = "tilt_tracking_example.xlsx")
+
+tilt_write_report_table(metadata)
+}

@@ -37,3 +37,16 @@ Returns a data frame with tilt meter current and temperature data,
 \description{
 Read in current and temperature tilt meter data
 }
+\examples{
+path <- system.file("extdata", package = "tilt")
+files <- list.files(path, pattern = "csv")
+files
+
+dat <- tilt_read_data(path, files)
+head(dat)
+
+# keep the original column names and timestamp
+dat_raw <- tilt_read_data(path, files, timestamp_to_utc = FALSE,
+                          cmar_header = FALSE)
+head(dat_raw)
+}

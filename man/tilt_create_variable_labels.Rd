@@ -20,3 +20,15 @@ Returns \code{dat} with an additional \code{variable_label} column
 \description{
 Add a column of axis labels for current variables
 }
+\examples{
+path <- system.file("extdata", package = "tilt")
+files <- list.files(path, pattern = "csv")
+dat <- tilt_read_data(path, files)
+
+dat_long <- tilt_create_variable_labels(dat)
+unique(dat_long[, c("variable", "variable_label")])
+
+# keep the labels as text instead of an ordered factor
+dat_long <- tilt_create_variable_labels(dat, convert_to_ordered_factor = FALSE)
+class(dat_long$variable_label)
+}

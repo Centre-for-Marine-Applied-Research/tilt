@@ -29,8 +29,19 @@
 #' @importFrom viridis viridis
 #' @importFrom stringr str_detect
 #' @importFrom tidyr pivot_longer
-
+#'
 #' @export
+#'
+#' @examples
+#' path <- system.file("extdata", package = "tilt")
+#' files <- list.files(path, pattern = "csv")
+#' dat <- tilt_read_data(path, files)
+#'
+#' tilt_plot_ts(dat)
+#'
+#' # points, free y-axis scales and a legend
+#' tilt_plot_ts(dat, geom = "point", size = 0.5, scales = "free_y",
+#'              show_legend = TRUE)
 
 tilt_plot_ts <- function(
   dat,

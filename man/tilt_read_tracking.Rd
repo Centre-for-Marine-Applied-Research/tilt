@@ -21,3 +21,8 @@ Returns a data frame of the metadata tracking sheet.
 \description{
 Read tilt meter deployment metadata
 }
+\examples{
+path <- system.file("extdata", package = "tilt")
+
+tracking <- tilt_read_tracking(path, file = "tilt_tracking_example.xlsx")
+}

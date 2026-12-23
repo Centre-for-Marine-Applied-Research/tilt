@@ -29,6 +29,19 @@
 #' @importFrom dplyr full_join
 #'
 #' @export
+#'
+#' @examples
+#' path <- system.file("extdata", package = "tilt")
+#' files <- list.files(path, pattern = "csv")
+#' files
+#'
+#' dat <- tilt_read_data(path, files)
+#' head(dat)
+#'
+#' # keep the original column names and timestamp
+#' dat_raw <- tilt_read_data(path, files, timestamp_to_utc = FALSE,
+#'                           cmar_header = FALSE)
+#' head(dat_raw)
 
 tilt_read_data <- function(
   path,

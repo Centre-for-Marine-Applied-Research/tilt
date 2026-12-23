@@ -43,3 +43,22 @@ Opens a shiny app displaying an interactive plot of variables in
 \description{
 Open interactive plot
 }
+\examples{
+path <- system.file("extdata", package = "tilt")
+files <- list.files(path, pattern = "csv")
+dat <- tilt_read_data(path, files)
+
+# the app opens in a browser, so only run it in an interactive session
+if (interactive()) {
+  # first 2 days of data
+  tilt_open_trimdates_app(dat, filter_to = "start")
+
+  # last day of temperature data
+  tilt_open_trimdates_app(
+    dat,
+    vars = "temperature_degree_c",
+    filter_to = "end",
+    period = "1 day"
+  )
+}
+}

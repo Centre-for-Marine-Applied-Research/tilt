@@ -34,6 +34,27 @@
 #' @importFrom tidyr pivot_wider
 #'
 #' @export
+#'
+#' @examples
+#' path <- system.file("extdata", package = "tilt")
+#' files <- list.files(path, pattern = "csv")
+#' dat <- tilt_read_data(path, files)
+#'
+#' dat_qc <- tilt_test_grossrange(dat, sensor_type = "TCM-4")
+#'
+#' # direction is flagged 3 when speed is 5 cm/s or less
+#' table(dat_qc$grossrange_flag_sea_water_to_direction_degree)
+#'
+#' # user-defined thresholds (sensor_type is not needed)
+#' my_table <- data.frame(
+#'   variable = c("sea_water_speed_cm_s", "temperature_degree_c"),
+#'   sensor_min = c(0, -5),
+#'   sensor_max = c(75, 35),
+#'   user_min = c(0, 0),
+#'   user_max = c(30, 20)
+#' )
+#' dat_user <- tilt_test_grossrange(dat, tilt_grossrange_table = my_table)
+#'
 
 tilt_test_grossrange <- function(
   dat,

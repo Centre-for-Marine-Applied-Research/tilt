@@ -19,3 +19,17 @@ Returns \code{dat_wide}, with variables and flags pivoted to a long
 \description{
 Pivot flagged wave data longer by variable
 }
+\examples{
+path <- system.file("extdata", package = "tilt")
+files <- list.files(path, pattern = "csv")
+dat <- tilt_read_data(path, files)
+dat_qc <- tilt_test_grossrange(dat, sensor_type = "TCM-4")
+
+dat_long <- tilt_pivot_flags_longer(dat_qc, qc_tests = "grossrange")
+head(dat_long)
+
+# pivot the grossrange flags and the max (qc) flags
+dat_max <- tilt_assign_max_flag(dat_qc)
+dat_long <- tilt_pivot_flags_longer(dat_max, qc_tests = c("grossrange", "qc"))
+head(dat_long)
+}

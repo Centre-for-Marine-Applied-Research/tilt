@@ -11,6 +11,15 @@
 #'   sensor serial number.
 #'
 #' @export
+#'
+#' @examples
+#' files <- c(
+#'   "2402067_1442_(0)_current.csv",
+#'   "2402067_1442_(0)_temperature.csv"
+#' )
+#'
+#' tilt_extract_sn(files)
+#' tilt_extract_sn(files, return_numeric = FALSE)
 
 tilt_extract_sn <- function(files, return_numeric = TRUE) {
   # extract SN from file name
