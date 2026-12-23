@@ -16,7 +16,6 @@
 #'
 
 tilt_create_variable_labels <- function(dat, convert_to_ordered_factor = TRUE) {
-
   if (!("variable" %in% colnames(dat))) {
     dat <- tilt_pivot_longer(dat)
   }
@@ -26,7 +25,8 @@ tilt_create_variable_labels <- function(dat, convert_to_ordered_factor = TRUE) {
       variable_label = case_when(
         variable == "sea_water_speed_cm_s" ~ "Sea Water Speed (cm/s)",
         variable == "sea_water_speed_m_s" ~ "Sea Water Speed (m/s)",
-        variable == "sea_water_to_direction_degree" ~ "Sea Water Direction (degree)",
+        variable ==
+          "sea_water_to_direction_degree" ~ "Sea Water Direction (degree)",
         variable == "velocity_n_cm_s" ~ "North Velocity (cm/s)",
         variable == "velocity_n_m_s" ~ "North Velocity (m/s)",
         variable == "velocity_e_cm_s" ~ "East Velocity (cm/s)",
@@ -37,23 +37,27 @@ tilt_create_variable_labels <- function(dat, convert_to_ordered_factor = TRUE) {
       )
     )
 
-  if(isTRUE(convert_to_ordered_factor)) {
+  if (isTRUE(convert_to_ordered_factor)) {
     dat <- dat %>%
       mutate(
         variable_label = ordered(
           variable_label,
-          levels = c("Sea Water Direction (degree)",
-                     "Sea Water Speed (cm/s)",
-                     "North Velocity (cm/s)",
-                     "East Velocity (cm/s)",
-                     "Temperature (\u00B0C)"))
+          levels = c(
+            "Sea Water Direction (degree)",
+            "Sea Water Speed (cm/s)",
+            "Sea Water Speed (m/s)",
+            "North Velocity (cm/s)",
+            "North Velocity (m/s)",
+            "East Velocity (cm/s)",
+            "East Velocity (m/s)",
+            "Temperature (\u00B0C)"
+          )
+        )
       )
   }
 
   dat
 }
-
-
 
 
 #' Generate file path to import raw tilt data
@@ -84,13 +88,18 @@ tilt_import_path <- function(station, depl_date, path = NULL) {
   station <- str_replace_all(station, " ", "_")
 
   path <- paste(
-    path, station,
+    path,
+    station,
     paste(depl_date, station, sep = "_"),
     sep = "/"
   )
 
   if (isFALSE(dir.exists(path))) {
-    stop("File path << ", path, " >> does not exist. Check station spelling and deployment date")
+    stop(
+      "File path << ",
+      path,
+      " >> does not exist. Check station spelling and deployment date"
+    )
   }
 
   file.path(path)
@@ -121,16 +130,18 @@ tilt_import_path <- function(station, depl_date, path = NULL) {
 #' @export
 
 tilt_export_path <- function(
-    depl_info,
-    path = NULL,
-    sub_folder = NULL,
-    ext = "rds") {
-
+  depl_info,
+  path = NULL,
+  sub_folder = NULL,
+  ext = "rds"
+) {
   if (is.null(path)) {
     path <- "R:/data_branches/current/tilt_meter/processed_data/deployment_data"
   }
 
-  if (is.null(sub_folder)) sub_folder <- "new"
+  if (is.null(sub_folder)) {
+    sub_folder <- "new"
+  }
 
   depl_id <- depl_info$deployment_id
   county <- tolower(depl_info$county)
@@ -142,12 +153,17 @@ tilt_export_path <- function(
   path <- file.path(paste(path, county, sub_folder, sep = "/"))
 
   if (isFALSE(dir.exists(path))) {
-    stop("File path << ", path, " >> does not exist.\nCan't export file << ", file_name, " >>")
+    stop(
+      "File path << ",
+      path,
+      " >> does not exist.\nCan't export file << ",
+      file_name,
+      " >>"
+    )
   }
 
   file.path(paste(path, file_name, sep = "/"))
 }
-
 
 
 #' Extract deployment date and station name from compiled rds file
@@ -170,16 +186,21 @@ tilt_extract_deployment_info2 <- function(file_path) {
   sub(".*/", "", file_path, perl = TRUE) %>%
     data.frame() %>%
     separate(
-      col = ".", into = c("depl_date", "station_deployment_id"), sep = 11
+      col = ".",
+      into = c("depl_date", "station_deployment_id"),
+      sep = 11
     ) %>%
     mutate(
       depl_date = str_remove(depl_date, pattern = "_"),
       station_deployment_id = str_remove(
-        station_deployment_id, pattern = ".rds")
+        station_deployment_id,
+        pattern = ".rds"
+      )
     ) %>%
     separate(
       col = "station_deployment_id",
-      into = c("station", "deployment_id"), sep = -11
+      into = c("station", "deployment_id"),
+      sep = -11
     ) %>%
     mutate(
       # replace first _ with space (for station names with 2 words)
@@ -189,4 +210,3 @@ tilt_extract_deployment_info2 <- function(file_path) {
       deployment_id = str_remove(deployment_id, pattern = "_"),
     )
 }
-
