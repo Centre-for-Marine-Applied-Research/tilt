@@ -4,3 +4,5 @@
 
 ^dev/
 ^data-raw/
+^\.vscode$
+^[.]?air[.]toml$
