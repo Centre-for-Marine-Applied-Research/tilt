@@ -38,7 +38,7 @@ object indicating where the filtered data will end.}
 }
 \value{
 Opens a shiny app displaying an interactive plot of variables in
-  \code{dat}, coloured by depth.
+\code{dat}, coloured by depth.
 }
 \description{
 Open interactive plot

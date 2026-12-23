@@ -22,7 +22,7 @@ folder) where \code{dat} should be exported. Default is \code{sub-folder =
 }
 \value{
 A file path for exporting deployment data, including file name and
-  extension.
+extension.
 }
 \description{
 Generate file path and name to export tilt meter data

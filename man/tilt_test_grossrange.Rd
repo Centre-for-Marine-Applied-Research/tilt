@@ -22,24 +22,24 @@ reasonable value; \code{user_max}: maximum reasonable value.}
 }
 \value{
 Returns \code{dat} with an additional grossrange_flag column for each
-  tilt meter variable.
+tilt meter variable.
 }
 \description{
 Apply grossrange test to tilt meter variables
 }
 \details{
 After the gross range flags are assigned, the direction flag
-  (\code{grossrange_flag_sea_water_to_direction_degree}) is raised from 1
-  (Pass) to 3 (Suspect/Of Interest) wherever current speed is at or below 5
-  cm/s (0.05 m/s), because the tilt meter cannot resolve direction reliably
-  at low speed. A direction that already failed (flag 4) keeps flag 4. Where
-  speed is \code{NA}, the direction flag is not changed.
+(\code{grossrange_flag_sea_water_to_direction_degree}) is raised from 1
+(Pass) to 3 (Suspect/Of Interest) wherever current speed is at or below 5
+cm/s (0.05 m/s), because the tilt meter cannot resolve direction reliably
+at low speed. A direction that already failed (flag 4) keeps flag 4. Where
+speed is \code{NA}, the direction flag is not changed.
 
-  Speed is read from \code{sea_water_speed_cm_s} or, if that column is not in
-  \code{dat}, from \code{sea_water_speed_m_s}. If both are present,
-  \code{sea_water_speed_cm_s} is used. If \code{dat} has a direction column
-  but no speed column, the function stops. If \code{dat} has no direction
-  column, this step is skipped.
+Speed is read from \code{sea_water_speed_cm_s} or, if that column is not in
+\code{dat}, from \code{sea_water_speed_m_s}. If both are present,
+\code{sea_water_speed_cm_s} is used. If \code{dat} has a direction column
+but no speed column, the function stops. If \code{dat} has no direction
+column, this step is skipped.
 }
 \examples{
 path <- system.file("extdata", package = "tilt")

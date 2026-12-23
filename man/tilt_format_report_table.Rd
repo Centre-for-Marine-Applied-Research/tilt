@@ -16,8 +16,8 @@ table.}
 }
 \value{
 Returns a data frame that will render nicely in the typst report.
-  Every cell is converted to text inside square brackets and separated with
-  ",", as expected by the typst table function.
+Every cell is converted to text inside square brackets and separated with
+",", as expected by the typst table function.
 }
 \description{
 Formats tables for typst summary report

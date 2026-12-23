@@ -13,26 +13,26 @@ tilt_read_data(path, files, timestamp_to_utc = TRUE, cmar_header = TRUE)
 csv files, including the file extension.}
 
 \item{timestamp_to_utc}{Logical argument indicating whether to convert the
-  timestamp column from Halifax time to UTC. \code{cmar_header} must also be
-  set to \code{TRUE} for this to work.
+timestamp column from Halifax time to UTC. \code{cmar_header} must also be
+set to \code{TRUE} for this to work.
 
-  For the raw tilt meter data, the timestamp column is in the timezone of the
-  deployment date (e.g., "AST" if deployed in November to March and "DST" if
-  deployed in March to November). The timestamp does NOT account for changes
-  in daylight savings time.
+For the raw tilt meter data, the timestamp column is in the timezone of the
+deployment date (e.g., "AST" if deployed in November to March and "DST" if
+deployed in March to November). The timestamp does NOT account for changes
+in daylight savings time.
 
-  When \code{timestamp_to_utc = TRUE}, the timestamp is converted to UTC by
-  adding 3 hours if the deployment date was during daylight savings, or 4
-  hours if the deployment date was during Atlantic Standard Time.
+When \code{timestamp_to_utc = TRUE}, the timestamp is converted to UTC by
+adding 3 hours if the deployment date was during daylight savings, or 4
+hours if the deployment date was during Atlantic Standard Time.
 
-  The earliest timestamp is used to define the original timezone (AST/DST).}
+The earliest timestamp is used to define the original timezone (AST/DST).}
 
 \item{cmar_header}{Logical argument indicating whether to replace original
 file headers with standard CMAR column names.}
 }
 \value{
 Returns a data frame with tilt meter current and temperature data,
-  joined by timestamp.
+joined by timestamp.
 }
 \description{
 Read in current and temperature tilt meter data

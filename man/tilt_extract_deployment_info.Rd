@@ -13,7 +13,7 @@ deployment id separated by "_", e.g., "2024-05-16_1442_TILT001".}
 }
 \value{
 Returns a tibble with three columns: \code{depl_date},
-  \code{station}, and \code{deployment_id}.
+\code{station}, and \code{deployment_id}.
 }
 \description{
 Extract deployment date and station name from compiled rds file

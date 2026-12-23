@@ -14,7 +14,7 @@ tilt_pivot_flags_longer(dat, qc_tests = NULL)
 }
 \value{
 Returns \code{dat_wide}, with variables and flags pivoted to a long
-  format.
+format.
 }
 \description{
 Pivot flagged wave data longer by variable

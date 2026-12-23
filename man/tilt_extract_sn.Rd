@@ -16,7 +16,7 @@ serial number from a character to numeric.}
 }
 \value{
 Returns the first 7 characters of the file name, which should be the
-  sensor serial number.
+sensor serial number.
 }
 \description{
 Extract sensor serial number from the file name(s)
